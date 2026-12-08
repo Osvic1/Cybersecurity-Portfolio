@@ -263,7 +263,20 @@ a.card:hover { border-color: var(--rule-strong); box-shadow: 6px 6px 0 -1px var(
 .hero-masthead .masthead { max-width: 11ch; }
 .hero-masthead .sub { margin-top: 18px; font-family: var(--font-serif); font-style: italic; font-size: clamp(20px, 2.2vw, 28px); color: var(--ink-2); }
 .rosette { color: var(--ink); position: absolute; right: -6%; top: 50%; width: min(56vw, 640px); aspect-ratio: 1; transform: translateY(-46%); pointer-events: none; z-index: 0; opacity: .75; }
-.rosette canvas { width: 100%; height: 100%; animation: turn 240s linear infinite; }
+.rosette canvas { width: 100%; height: 100%; }
+
+/* Name watermark, used where no rosette is drawn. It scrolls with its section. */
+.page-head, .wm { position: relative; isolation: isolate; overflow-x: clip; }
+.page-head::before, .wm::before {
+  content: "Timothy Victor"; position: absolute; z-index: -1; pointer-events: none; white-space: nowrap;
+  right: -0.06em; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-display); font-size: clamp(110px, 19vw, 300px); line-height: .8; letter-spacing: -0.04em;
+  color: transparent; -webkit-text-stroke: 1px var(--ink); opacity: .1;
+}
+.wm-left::before { right: auto; left: -0.06em; }
+.footer.wm { overflow: clip; }
+.footer.wm::before { top: auto; bottom: -0.12em; transform: none; font-size: clamp(90px, 15vw, 230px); }
+@media (max-width: 720px) { .page-head::before, .wm::before { font-size: 34vw; top: 58%; opacity: .08; } }
 @keyframes turn { to { transform: rotate(360deg); } }
 .hero-foot { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: end; margin-top: clamp(36px, 5vw, 56px); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
