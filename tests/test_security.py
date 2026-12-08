@@ -5,7 +5,10 @@ import pytest
 import app as portfolio
 from conftest import https_client
 
-PAGES = ["/", "/about", "/education", "/experience", "/projects", "/contact"]
+PAGES = [
+    "/", "/about", "/education", "/experience", "/projects", "/contact",
+    "/notes", "/notes/testing-tenant-isolation", "/notes/fine-tuning-checks", "/sample-report", "/colophon",
+]
 
 
 def csp_of(resp):
@@ -25,6 +28,16 @@ def test_pages_load(client, path):
 
 def test_unknown_page_is_404(client):
     assert client.get("/does-not-exist").status_code == 404
+
+
+def test_unknown_note_is_404(client):
+    assert client.get("/notes/does-not-exist").status_code == 404
+    assert client.get("/notes/..%2fbase").status_code == 404
+
+
+def test_draft_projects_are_hidden(client):
+    body = client.get("/projects").get_data(as_text=True)
+    assert "Phishing Email Analyzer" not in body
 
 
 def test_debug_endpoint_removed(client):

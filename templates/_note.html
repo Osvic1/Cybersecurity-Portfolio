@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block content %}
+
+<section class="page-head">
+  <div class="container">
+    <div class="dateline reveal"><span><a href="{{ url_for('notes') }}">Notes</a></span><span>{{ note.date }}</span><span>{{ note.tags|join(" · ") }}</span></div>
+    <h1 class="h1 reveal" style="--d:80ms; max-width:18ch;">{{ note.title }}</h1>
+    <p class="lead reveal" style="--d:160ms;">{{ note.summary }}</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <article class="article prose-plain reveal">
+      {% block article %}{% endblock %}
+    </article>
+    <div class="article-foot">
+      <a href="{{ url_for('notes') }}" class="link-arrow">All notes {{ icon("arrow-right", 14) }}</a>
+      <a href="{{ url_for('contact') }}" class="link-arrow">Get in touch {{ icon("arrow-right", 14) }}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

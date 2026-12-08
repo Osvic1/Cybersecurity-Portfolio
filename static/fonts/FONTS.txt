@@ -1,0 +1,8 @@
+Fonts in this folder are licensed under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org). They are unmodified latin subsets as published
+on Google Fonts.
+
+  IBM Plex Mono          Copyright IBM Corp.
+  Libre Caslon Display   Copyright Impallari Type
+  Libre Caslon Text      Copyright Impallari Type
+  Source Serif 4         Copyright Adobe

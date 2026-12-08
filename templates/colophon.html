@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block content %}
+
+<section class="page-head">
+  <div class="container">
+    <div class="dateline reveal"><span>This site</span><span>How it is built and secured</span><span>Checked live</span></div>
+    <h1 class="h1 reveal" style="--d:80ms; max-width:15ch;">How this site is built.</h1>
+    <p class="lead reveal" style="--d:160ms;">
+      A security engineer's own site should hold up to the checks they run on other people's. The table below is
+      not a claim; it reads this page's response headers in your browser as you look at it.
+    </p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="num">§ 01</span> Live check</div>
+        <h2 class="h2">Response headers</h2>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="recheck">Run again</button>
+    </div>
+    <div class="ledger" id="ledger" aria-live="polite">
+      <noscript><p class="muted" style="padding:16px 0;">This check needs JavaScript. You can also run <span class="mono">curl -sI</span> against this address.</p></noscript>
+    </div>
+    <p class="faint mono" style="font-size:12px; margin-top:16px;" id="checkedAt"></p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container split">
+    <div class="prose-plain">
+      <div class="eyebrow" style="margin-bottom:6px;"><span class="num">§ 02</span> Build</div>
+      <h3>Small on purpose</h3>
+      <p>
+        Flask on the server, plain HTML and CSS, and two small scripts. No framework, no build step and no
+        tracking. Fonts, images and scripts are all served from this domain, so a visit here sends nothing to
+        anyone else.
+      </p>
+      <h3>Typeset like print</h3>
+      <p>
+        Libre Caslon for headings, Source Serif for reading and IBM Plex Mono for labels. The circular line work
+        is a guilloché, the pattern printed on banknotes and passports to make them hard to copy, drawn in the
+        browser.
+      </p>
+    </div>
+    <div class="prose-plain">
+      <div class="eyebrow" style="margin-bottom:6px;"><span class="num">§ 03</span> Security</div>
+      <h3>What protects it</h3>
+      <ul>
+        <li>A Content Security Policy with a fresh nonce on every request, so only scripts this server issued can run.</li>
+        <li>Session cookie with the <span class="mono">__Host-</span> prefix, <span class="mono">Secure</span>, <span class="mono">HttpOnly</span> and <span class="mono">SameSite=Strict</span>.</li>
+        <li>CSRF tokens on the contact form and the enquiry desk, and rate limits on both.</li>
+        <li>Input cleaned and length-limited on the server, and generic error pages.</li>
+        <li>A <a href="/.well-known/security.txt" style="text-decoration:underline; text-underline-offset:3px;">security.txt</a> for anyone who finds a problem.</li>
+      </ul>
+      <p>
+        The source is public on <a href="https://github.com/Osvic1/Cybersecurity-Portfolio" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; text-underline-offset:3px;">GitHub</a>,
+        with tests for every one of these controls.
+      </p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script nonce="{{ csp_nonce }}">
+(function () {
+  var ledger = document.getElementById('ledger');
+  var stamp = document.getElementById('checkedAt');
+  var EXPECT = [
+    ['Content-Security-Policy', function (v) { return /script-src[^;]*'nonce-/.test(v) && !/script-src[^;]*'unsafe-inline'/.test(v); }],
+    ['Strict-Transport-Security', function (v) { return /max-age=\d{7,}/.test(v); }],
+    ['X-Content-Type-Options', function (v) { return v === 'nosniff'; }],
+    ['X-Frame-Options', function (v) { return v === 'DENY'; }],
+    ['Referrer-Policy', function (v) { return !!v; }],
+    ['Permissions-Policy', function (v) { return /camera=\(\)/.test(v); }],
+    ['Cross-Origin-Opener-Policy', function (v) { return v === 'same-origin'; }],
+    ['Cross-Origin-Resource-Policy', function (v) { return v === 'same-origin'; }]
+  ];
+
+  function row(k, v, ok) {
+    var r = document.createElement('div'); r.className = 'ledger-row';
+    var a = document.createElement('span'); a.className = 'k'; a.textContent = k;
+    var b = document.createElement('span'); b.className = 'v'; b.textContent = v;
+    var c = document.createElement('span'); c.className = 'ok' + (ok ? '' : ' no'); c.textContent = ok ? 'Pass' : 'Missing';
+    r.appendChild(a); r.appendChild(b); r.appendChild(c);
+    return r;
+  }
+
+  function run() {
+    fetch(location.pathname, { method: 'HEAD', cache: 'no-store', credentials: 'same-origin' }).then(function (res) {
+      ledger.textContent = '';
+      EXPECT.forEach(function (e) {
+        var v = res.headers.get(e[0]) || '';
+        ledger.appendChild(row(e[0], v || 'not sent', !!v && e[1](v)));
+      });
+      var hidden = document.cookie.indexOf('session') === -1;
+      ledger.appendChild(row('Session cookie', hidden ? 'not readable by scripts on this page' : 'readable by scripts', hidden));
+      var external = performance.getEntriesByType('resource').filter(function (r) { return r.name.indexOf(location.origin) !== 0; }).length;
+      ledger.appendChild(row('Third-party requests', external + ' on this page', external === 0));
+      stamp.textContent = 'Checked ' + new Date().toLocaleString('en-GB') + ' against ' + location.host;
+    }).catch(function () {
+      ledger.textContent = 'Could not read the headers. Try again.';
+    });
+  }
+
+  document.getElementById('recheck').addEventListener('click', run);
+  run();
+})();
+</script>
+{% endblock %}

@@ -139,42 +139,6 @@ EXPERIENCES = [
         ],
         "skills": ["ECU Calibration", "AEB2001N", "Diagnostics", "CNG Systems", "Team Leadership"],
     },
-    {
-        "company": "3MTT Nigeria / Darey.io",
-        "role": "Cybersecurity Trainee",
-        "period": "2025",
-        "location": "Hybrid",
-        "bullets": [
-            "Completed the programme's cybersecurity track: network defence and ethical hacking.",
-            "Practised with the standard penetration testing tools in lab environments.",
-            "Led a team project to design a secure network architecture for a small business.",
-        ],
-        "skills": ["Network Security", "Ethical Hacking", "Vulnerability Analysis", "Digital Forensics"],
-    },
-    {
-        "company": "Google & Coursera",
-        "role": "Professional Certificate",
-        "period": "2024",
-        "location": "Remote",
-        "bullets": [
-            "Earned the Google Cybersecurity Professional Certificate.",
-            "Used Python, Linux and SQL for everyday security tasks.",
-            "Studied SIEM tools to detect and analyse threats.",
-        ],
-        "skills": ["Python", "Linux", "SQL", "SIEM", "IDS"],
-    },
-    {
-        "company": "ALX Africa",
-        "role": "Software Engineering",
-        "period": "2022 – 2023",
-        "location": "Hybrid",
-        "bullets": [
-            "Worked on team and open-source projects as part of the programme.",
-            "Focused on back-end development, server configuration and automation scripts.",
-            "Mentored junior cohorts and led knowledge-sharing sessions.",
-        ],
-        "skills": ["Bash", "C", "Git", "Linux", "Python", "Flask"],
-    },
 ]
 
 EDUCATION = [
@@ -216,8 +180,8 @@ def set_security_headers(response):
         "default-src 'self'",
         f"script-src 'self' 'nonce-{nonce}'",
         # Inline style attributes are used for layout tweaks; scripts stay nonce-only.
-        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-        "font-src 'self' https://fonts.gstatic.com",
+        "style-src 'self' 'unsafe-inline'",
+        "font-src 'self'",
         "img-src 'self' data:",
         "connect-src 'self'",
         "media-src 'self'",
@@ -298,10 +262,10 @@ def get_projects():
                 "Ships as a single container to Azure Container Apps through GitHub Actions CI/CD.",
             ],
             "images": [
-                url_for("static", filename="images/projects/crm1.png"),
-                url_for("static", filename="images/projects/crm2.png"),
-                url_for("static", filename="images/projects/crm3.png"),
-                url_for("static", filename="images/projects/crm4.png"),
+                url_for("static", filename="images/projects/crm1.webp"),
+                url_for("static", filename="images/projects/crm2.webp"),
+                url_for("static", filename="images/projects/crm3.webp"),
+                url_for("static", filename="images/projects/crm4.webp"),
             ],
             "tags": ["React", "FastAPI", "MongoDB / Cosmos DB", "Azure", "GitHub Actions", "Tailwind CSS"],
             "link": None,
@@ -323,9 +287,9 @@ def get_projects():
                 "Workspace isolation, accounts and API keys, spend limits, an MCP server for AI agents, and an OWASP Top 10 review of the platform itself.",
             ],
             "images": [
-                url_for("static", filename="images/projects/atom1.png"),
-                url_for("static", filename="images/projects/atom2.png"),
-                url_for("static", filename="images/projects/atom3.png"),
+                url_for("static", filename="images/projects/atom1.webp"),
+                url_for("static", filename="images/projects/atom2.webp"),
+                url_for("static", filename="images/projects/atom3.webp"),
             ],
             "tags": ["Python", "FastAPI", "React", "Unsloth", "Vast.ai", "Docker", "MCP"],
             "link": None,
@@ -389,9 +353,9 @@ def get_projects():
             "title": "Securing the Access Grid: Cybershield Corp",
             "description": "Simulated a phishing attack scenario and developed a mitigation strategy with user-awareness testing and secure email gateway configurations.",
             "images": [
-                url_for("static", filename="images/sag1.png"),
-                url_for("static", filename="images/sag2.png"),
-                url_for("static", filename="images/sag3.png"),
+                url_for("static", filename="images/sag1.webp"),
+                url_for("static", filename="images/sag2.webp"),
+                url_for("static", filename="images/sag3.webp"),
             ],
             "tags": ["Cybersecurity", "Phishing", "Email Security"],
             "link": "https://docs.google.com/document/d/1QROBH9YugqsjiJk6TwuAu_v83KLJFgbdFxfc7rD3zr8/edit?usp=sharing",
@@ -400,9 +364,9 @@ def get_projects():
             "title": "Network Security Design: Kafitech",
             "description": "Designed and implemented a secure enterprise network using firewalls, VPNs, and IDS/IPS for threat prevention and monitoring.",
             "images": [
-                url_for("static", filename="images/kaf1.png"),
-                url_for("static", filename="images/kaf2.png"),
-                url_for("static", filename="images/kaf3.png"),
+                url_for("static", filename="images/kaf1.webp"),
+                url_for("static", filename="images/kaf2.webp"),
+                url_for("static", filename="images/kaf3.webp"),
             ],
             "tags": ["Network Security", "VPN", "IDS/IPS"],
             "link": "https://docs.google.com/document/d/12_VYLXBQT_RYP0M-Rv5GvNPCM_EJGJ-ElaM-EGFePJY/edit?usp=drive_link",
@@ -411,9 +375,9 @@ def get_projects():
             "title": "Website Monitoring Tool (Python)",
             "description": "A Python-based monitoring tool that tracks website uptime and downtime, sends alerts when something breaks, and keeps detailed logs for later investigation.",
             "images": [
-                url_for("static", filename="images/wsmd1.png"),
-                url_for("static", filename="images/wsmd2.png"),
-                url_for("static", filename="images/wsmd3.png"),
+                url_for("static", filename="images/wsmd1.webp"),
+                url_for("static", filename="images/wsmd2.webp"),
+                url_for("static", filename="images/wsmd3.webp"),
             ],
             "tags": ["Python", "Automation", "Uptime Monitoring"],
             "link": "https://github.com/Osvic1/website-monitoring-dashboard",
@@ -422,9 +386,9 @@ def get_projects():
             "title": "Host-Based Firewall Configuration (Windows)",
             "description": "Configured Windows Defender Firewall to block unauthorised access, allow trusted applications, and monitor activity with inbound/outbound traffic rules.",
             "images": [
-                url_for("static", filename="images/fw1.png"),
-                url_for("static", filename="images/fw2.png"),
-                url_for("static", filename="images/fw3.png"),
+                url_for("static", filename="images/fw1.webp"),
+                url_for("static", filename="images/fw2.webp"),
+                url_for("static", filename="images/fw3.webp"),
             ],
             "tags": ["Firewall", "Windows Security", "Access Control"],
             "link": "https://docs.google.com/document/d/1RqVK-ABCZ5TeWHGBxxU9JNE21n0S9w3w3ou5B3cgWss/edit?usp=sharing",
@@ -433,15 +397,16 @@ def get_projects():
             "title": "Vulnerability Scan Using OpenVAS",
             "description": "Full vulnerability assessment on ShieldGuard Inc.'s LAN. Detected unpatched software, weak SSH passwords, and exposed SMB services. Remediation report included.",
             "images": [
-                url_for("static", filename="images/opv1.png"),
-                url_for("static", filename="images/opv2.png"),
-                url_for("static", filename="images/opv3.png"),
+                url_for("static", filename="images/opv1.webp"),
+                url_for("static", filename="images/opv2.webp"),
+                url_for("static", filename="images/opv3.webp"),
             ],
             "tags": ["Vulnerability Assessment", "OpenVAS", "Network Security"],
             "link": "https://docs.google.com/document/d/1BTIynjtbc4gbitqLxSkFuyzXv82Q8dSxV537i3mCFbM/edit?usp=sharing",
         },
         {
             "title": "Phishing Email Analyzer",
+            "draft": True,
             "description": "A Python tool that parses suspicious emails, pulls out headers, URLs and attachments, flags phishing indicators and writes a structured threat report.",
             "images": [],
             "tags": ["Phishing", "Python", "Email Security", "Threat Analysis"],
@@ -449,6 +414,7 @@ def get_projects():
         },
         {
             "title": "Password Strength Auditor (Python)",
+            "draft": True,
             "description": "A Python tool that scores password strength by entropy, simulates a dictionary attack and checks against known breach lists, then writes a report.",
             "images": [],
             "tags": ["Python", "Password Security", "Auditing", "Automation"],
@@ -456,6 +422,7 @@ def get_projects():
         },
         {
             "title": "SOC Alert Triage Simulation",
+            "draft": True,
             "description": "Simulated a Security Operations Centre triage workflow: classifying alerts by severity, correlating events across logs, and raising incident tickets in line with NIST guidance.",
             "images": [],
             "tags": ["SOC", "Incident Response", "SIEM", "NIST"],
@@ -463,12 +430,15 @@ def get_projects():
         },
         {
             "title": "Linux Hardening Checklist",
+            "draft": True,
             "description": "Wrote and applied a Linux hardening checklist: unused services disabled, SSH limited to key-only login, UFW firewall rules set, and the result audited with Lynis.",
             "images": [],
             "tags": ["Linux", "Hardening", "SSH", "UFW", "Lynis"],
             "link": None,
         },
     ]
+    # Drafts stay out of the site (and the assistant) until their write-ups are published.
+    projects = [p for p in projects if not p.get("draft")]
     for p in projects:
         p.setdefault("group", "lab")
         p.setdefault("featured", False)
@@ -479,6 +449,48 @@ def get_projects():
 @app.route("/projects")
 def projects():
     return render_template("projects.html", title="Projects", projects=get_projects(), socials=SOCIALS)
+
+
+@app.route("/sample-report")
+def sample_report():
+    return render_template("sample_report.html", title="Sample finding", socials=SOCIALS)
+
+
+NOTES = [
+    {
+        "slug": "testing-tenant-isolation",
+        "title": "How I test tenant isolation in an API",
+        "date": "November 2026",
+        "summary": "Two tenants, two roles each, four tokens, and every request replayed with each of them. The method behind most of the serious findings in my API work.",
+        "tags": ["API security", "OWASP API1", "Method"],
+    },
+    {
+        "slug": "fine-tuning-checks",
+        "title": "Checks I run before and after fine-tuning a model",
+        "date": "October 2026",
+        "summary": "Most of the work in a fine-tune happens outside the training run. What I check in the data, what I watch during training, and how I decide whether the result is better.",
+        "tags": ["LLMs", "LoRA", "Evaluation"],
+    },
+]
+NOTES_BY_SLUG = {n["slug"]: n for n in NOTES}
+
+
+@app.route("/notes")
+def notes():
+    return render_template("notes.html", title="Notes", notes=NOTES, socials=SOCIALS)
+
+
+@app.route("/notes/<slug>")
+def note(slug):
+    entry = NOTES_BY_SLUG.get(slug)
+    if entry is None:
+        abort(404)
+    return render_template(f"notes/{entry['slug']}.html", title=entry["title"], note=entry, socials=SOCIALS)
+
+
+@app.route("/colophon")
+def colophon():
+    return render_template("colophon.html", title="This site", socials=SOCIALS)
 
 
 @app.route("/contact", methods=["GET", "POST"])
@@ -563,10 +575,11 @@ CHAT_BUSY = "I'm getting a lot of questions right now. Please try again in a min
 CERTIFICATIONS = [
     "Google IT Automation with Python Professional Certificate, Google / Coursera (2026)",
     "Jr Penetration Tester, TryHackMe (2025)",
-    "Cybersecurity Programme, 3MTT Nigeria / Darey.io (2025)",
-    "Google Cybersecurity Professional Certificate, Google / Coursera (2024)",
+    "Cybersecurity Programme, 3MTT Nigeria / Darey.io (2025): network defence and ethical hacking; he led a team project designing a secure network for a small business",
+    "Google Cybersecurity Professional Certificate, Google / Coursera (2024): Python, Linux, SQL and SIEM tools for security work",
     "Cybersecurity and Digital Forensics, Cyber Secured India (2024), his first security course",
     "Cybersecurity Course, TECH4DEV (2024)",
+    "Software Engineering Programme, ALX Africa (2022 – 2023): back-end development, server configuration and automation in Bash, C, Python and Flask; he mentored junior cohorts",
 ]
 
 

@@ -1,0 +1,64 @@
+{% extends "_note.html" %}
+{% block article %}
+
+<p>
+  In a multi-tenant API, every company on the platform shares the same code and usually the same database.
+  The only thing keeping one company's records away from another is a check that someone remembered to write.
+  When that check is missing, it is rarely missing in one place. That is why I test it first and test it the
+  same way every time.
+</p>
+
+<h3>Set up four identities</h3>
+<p>
+  Before sending a single request I ask for two tenants, and two roles in each: an ordinary user and an
+  administrator. That gives four tokens. In Postman each one lives in its own environment, so I can replay any
+  request as any identity by switching environment rather than editing headers by hand.
+</p>
+<div class="table-wrap">
+<table class="matrix">
+  <thead><tr><th>Identity</th><th>Tenant</th><th>Role</th><th>Used to</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">A-user</td><td>A</td><td>User</td><td>Create the objects I will try to reach</td></tr>
+    <tr><td class="mono">A-admin</td><td>A</td><td>Admin</td><td>Check role limits inside one tenant</td></tr>
+    <tr><td class="mono">B-user</td><td>B</td><td>User</td><td>Attack Tenant A's objects as an outsider</td></tr>
+    <tr><td class="mono">B-admin</td><td>B</td><td>Admin</td><td>Test whether admin rights leak across tenants</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Build objects, then swap the owner</h3>
+<p>
+  As <span class="mono">A-user</span> I create one of everything the API lets me create: a record, a file, an
+  export, a webhook. I note every ID. Then I replay each read, update and delete request with the three other
+  tokens. The expected answers are short: the other tenant gets <span class="mono">404</span>, the admin in the
+  same tenant gets whatever the role allows, and nobody gets more.
+</p>
+<p class="pull">The question is never "is this endpoint protected?" It is "protected against whom?"</p>
+
+<h3>Look past the path</h3>
+<p>
+  Swapping the ID in the URL is the obvious test, and many APIs pass it. The gaps tend to be elsewhere:
+</p>
+<ul>
+  <li>IDs in the query string or request body, such as <span class="mono">?employeeId=</span> on a report endpoint.</li>
+  <li>A tenant header like <span class="mono">X-Tenant-ID</span> that the server trusts instead of reading the tenant from the token.</li>
+  <li>Bulk and export endpoints that filter correctly on screen but not in the CSV they produce.</li>
+  <li>Search, which often runs a different query from the one behind the detail page.</li>
+  <li>File downloads and signed URLs that outlive the session they were issued to.</li>
+  <li>Writes. A read check does not prove the update or delete beside it has the same check.</li>
+</ul>
+
+<h3>Write it up by root cause</h3>
+<p>
+  When several endpoints fail the same way, I trace them to the shared code before writing anything. In one
+  assessment, half of the findings came from a single authentication weakness. Reporting that as one root cause
+  with a list of affected endpoints is more useful than twenty separate tickets: engineering fixes it once, in
+  the right place, and the retest covers all of them.
+</p>
+<p>
+  The fix I recommend is almost always the same. Read the tenant from the verified token, filter every lookup
+  by it in shared data-access code, and add a test that replays object endpoints with a second tenant's token.
+  You can see how I write a single finding like this in the <a href="{{ url_for('sample_report') }}" style="text-decoration:underline; text-underline-offset:3px;">sample report</a>.
+</p>
+
+{% endblock %}

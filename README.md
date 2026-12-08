@@ -19,7 +19,8 @@ Built with Flask and hardened against the OWASP Top 10 and the OWASP Secure Head
 - Guilloché rosettes drawn on canvas, the same line-work used on banknotes and passports
 - CSRF-protected contact form with server-side validation and rate limiting
 - Optional assistant on the home page, shown only when a `GROQ_API_KEY` is configured
-- No third-party scripts: icons are inline SVG and all JavaScript is served from the site itself
+- No third-party requests: fonts, icons, images and JavaScript are all served from the site itself
+- Screenshots in WebP and a 1200 × 630 link preview card for LinkedIn, WhatsApp and other apps
 
 ## Project structure
 
@@ -48,7 +49,7 @@ templates/
 
 | Area | Implementation |
 | --- | --- |
-| Content Security Policy | Per-request nonce for scripts, no `unsafe-inline` or `unsafe-eval` for scripts, no third-party script hosts, `frame-ancestors 'none'`, `object-src 'none'`, `base-uri` and `form-action` locked to self |
+| Content Security Policy | Per-request nonce for scripts, no `unsafe-inline` or `unsafe-eval` for scripts, no third-party hosts for scripts, styles, fonts or images, `frame-ancestors 'none'`, `object-src 'none'`, `base-uri` and `form-action` locked to self |
 | Response headers | HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, `X-XSS-Protection: 0` as OWASP recommends |
 | CSRF | Flask-WTF tokens on the contact form and on the chat API (sent as `X-CSRFToken`) |
 | Sessions | `__Host-` prefixed cookie, `Secure`, `HttpOnly`, `SameSite=Strict` |

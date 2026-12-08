@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block content %}
+
+<section class="page-head">
+  <div class="container">
+    <div class="dateline reveal"><span>Sample finding</span><span>Ref. TVO-SAMPLE-01</span><span>CVSS v3.1</span></div>
+    <h1 class="h1 reveal" style="--d:80ms; max-width:17ch;">What a finding from me looks like.</h1>
+    <p class="lead reveal" style="--d:160ms;">
+      Client reports stay under NDA, so this is an illustrative sample. It was written against a practice API
+      built for the purpose, in the same structure and level of detail as my real reports.
+    </p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <article class="card report reveal">
+      <header class="report-head">
+        <div>
+          <div class="label-mono">Finding TVO-SAMPLE-01 · Illustrative sample</div>
+          <h2 class="h2" style="margin-top:14px; font-size:clamp(28px,3.4vw,42px);">Cross-tenant read of payslips through the payslip ID</h2>
+        </div>
+        <div class="report-score" aria-label="CVSS 6.5, Medium">
+          <strong>6.5</strong>
+          <span>Medium</span>
+        </div>
+      </header>
+
+      <dl class="report-meta">
+        <div><dt>Target</dt><dd class="mono">api.ledgerline.test (practice API)</dd></div>
+        <div><dt>Category</dt><dd>OWASP API1:2023, Broken Object Level Authorization</dd></div>
+        <div><dt>Vector</dt><dd class="mono">CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N</dd></div>
+        <div><dt>Endpoint</dt><dd class="mono">GET /v1/payslips/{payslipId}</dd></div>
+        <div><dt>Status</dt><dd>Fixed and verified by retest</dd></div>
+      </dl>
+
+      <div class="report-body prose-plain">
+        <h3>Summary</h3>
+        <p>
+          Any signed-in user can read payslips that belong to other companies on the platform. The endpoint checks
+          that the caller has a valid token, but not that the payslip belongs to the caller's company. Payslip IDs
+          are sequential, so an attacker can walk through them and collect names, salaries and bank details for
+          every tenant.
+        </p>
+
+        <h3>Steps to reproduce</h3>
+        <ol>
+          <li>Sign in as <span class="mono">employee@tenant-a</span> and note the ID of your own payslip (<span class="mono">88412</span>).</li>
+          <li>Request a payslip ID you do not own, for example <span class="mono">88413</span>, with the same token.</li>
+          <li>The API returns the payslip of an employee at Tenant B.</li>
+        </ol>
+<pre class="http"><span class="faint"># Request (token belongs to a Tenant A employee)</span>
+GET /v1/payslips/88413 HTTP/1.1
+Host: api.ledgerline.test
+Authorization: Bearer eyJhbGciOi…<span class="faint">[redacted]</span>
+
+<span class="faint"># Response</span>
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": 88413,
+  "tenantId": "tnt_b71c",           <span class="faint">&lt;- not the caller's tenant</span>
+  "employee": "<span class="faint">[redacted]</span>",
+  "netPay": "<span class="faint">[redacted]</span>",
+  "bankAccount": "<span class="faint">[redacted]</span>"
+}</pre>
+
+        <h3>Root cause</h3>
+        <p>
+          The handler loads the record with <span class="mono">Payslip.get(id)</span> and returns it. The tenant is never
+          compared with the tenant in the caller's token. The same pattern appears in the handlers for
+          <span class="mono">/v1/contracts/{id}</span> and <span class="mono">/v1/expenses/{id}</span>, so I reported them
+          against this one root cause rather than as three separate findings.
+        </p>
+
+        <h3>Impact</h3>
+        <p>
+          Personal and financial data of every employee on the platform is readable by any user of any tenant.
+          Exploitation needs only an ordinary account and a loop over IDs. The issue does not allow changes to data,
+          which is why integrity is scored as none.
+        </p>
+
+        <h3>Recommendation</h3>
+        <ol>
+          <li>Take the tenant from the verified token, never from the request, and filter every lookup by it:
+            <span class="mono">Payslip.get(id, tenant=token.tenant)</span>.</li>
+          <li>Return <span class="mono">404</span> for records outside the caller's tenant, so the API does not confirm they exist.</li>
+          <li>Move the check into shared data-access code so new endpoints get it by default.</li>
+          <li>As defence in depth, use non-sequential IDs. This slows enumeration but is not a fix on its own.</li>
+          <li>Add a test that replays each object endpoint with a second tenant's token and expects <span class="mono">404</span>.</li>
+        </ol>
+
+        <h3>Retest</h3>
+        <p>
+          After the fix, the request in step 2 returns <span class="mono">404 Not Found</span> for all three endpoints,
+          with tokens from both tenants and from both employee and admin roles. Closed.
+        </p>
+      </div>
+
+      <footer class="report-foot">
+        <span class="note">{{ icon("lock", 14) }} Sample only. No client data. The target and identifiers are invented.</span>
+        <a href="{{ url_for('note', slug='testing-tenant-isolation') }}" class="link-arrow">How I find these {{ icon("arrow-right", 14) }}</a>
+      </footer>
+    </article>
+
+    <div class="report-after reveal">
+      <div>
+        <div class="label-mono" style="margin-bottom:10px;">Every report also includes</div>
+        <ul class="report-list">
+          <li>An executive summary written for people who will not read the findings</li>
+          <li>Scope, method and the test cases run, including the ones that passed</li>
+          <li>A findings tracker that engineering can work from</li>
+          <li>A remediation plan grouped by root cause, so the biggest fixes come first</li>
+        </ul>
+      </div>
+      <a href="{{ url_for('contact') }}" class="btn btn-primary">Ask about an assessment {{ icon("arrow-right", 16) }}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

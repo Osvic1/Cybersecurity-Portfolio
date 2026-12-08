@@ -44,6 +44,7 @@
           </ul>
           <div class="case-foot">
             <div class="chips">{% for t in p.tags %}<span class="chip">{{ t }}</span>{% endfor %}</div>
+            {% if p.group == "security" %}<a href="{{ url_for('sample_report') }}" class="link-arrow" style="font-size:12px;">See a sample finding {{ icon("arrow-right", 13) }}</a>{% endif %}
             {% if p.note %}<span class="note">{{ icon("lock", 14) }} {{ p.note }}</span>{% endif %}
           </div>
         </div>

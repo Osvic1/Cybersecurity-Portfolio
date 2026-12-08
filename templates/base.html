@@ -14,6 +14,13 @@
   <meta property="og:type" content="website"/>
   <meta property="og:title" content="Timothy Victor Osas · Security Engineer &amp; AI Full-Stack Engineer"/>
   <meta property="og:description" content="API penetration testing to OWASP standards, and production AI platforms."/>
+  <meta property="og:url" content="{{ request.base_url }}"/>
+  <meta property="og:site_name" content="Timothy Victor Osas"/>
+  <meta property="og:image" content="{{ url_for('static', filename='images/og-card.jpg', _external=True) }}"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Timothy Victor Osas: security engineer, LLM researcher and full-stack engineer."/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0b'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23f4f4f4' stroke-width='1.5'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='24' fill='%23f4f4f4'%3ETV%3C/text%3E%3C/svg%3E"/>
 
   <script nonce="{{ csp_nonce }}">
@@ -27,10 +34,9 @@
     })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=20261208l"/>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/libre-caslon-display-400.woff2') }}" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/source-serif-4-var.woff2') }}" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=20261209c"/>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,7 +45,7 @@
 
   {% set nav = [
     ("home", "Home"), ("projects", "Work"), ("experience", "Experience"),
-    ("about", "About"), ("education", "Education"), ("contact", "Contact")
+    ("notes", "Notes"), ("about", "About"), ("education", "Education"), ("contact", "Contact")
   ] %}
   <header class="nav" id="nav">
     <div class="container nav-inner glass">
@@ -51,7 +57,7 @@
       <nav aria-label="Main">
         <ul class="nav-links" id="navLinks">
           {% for endpoint, label in nav %}
-          <li><a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label }}</a></li>
+          <li><a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint or (endpoint == "notes" and request.endpoint == "note") %} aria-current="page"{% endif %}>{{ label }}</a></li>
           {% endfor %}
         </ul>
       </nav>
@@ -108,6 +114,8 @@
             <li><a href="https://www.linkedin.com/in/victor-timothy-a61421223/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li><a href="https://github.com/Osvic1" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href="{{ url_for('resume') }}" target="_blank" rel="noopener">Résumé (PDF)</a></li>
+            <li><a href="{{ url_for('sample_report') }}">Sample finding</a></li>
+            <li><a href="{{ url_for('colophon') }}">This site</a></li>
             <li><a href="/.well-known/security.txt">security.txt</a></li>
           </ul>
         </div>
@@ -124,8 +132,8 @@
 
   {% include "_gate.html" %}
 
-  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261208l"></script>
-  <script src="{{ url_for('static', filename='js/gate.js') }}?v=20261208l"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261209c"></script>
+  <script src="{{ url_for('static', filename='js/gate.js') }}?v=20261209c"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block content %}
+
+<section class="page-head">
+  <div class="container">
+    <div class="dateline reveal"><span>Notes</span><span>{{ notes|length }} entries</span><span>Method, not client detail</span></div>
+    <h1 class="h1 reveal" style="--d:80ms; max-width:14ch;">Notes on how I work.</h1>
+    <p class="lead reveal" style="--d:160ms;">
+      Short write-ups on methods I use in security testing and model work. Nothing here comes from a client
+      engagement; the examples are my own.
+    </p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="note-list">
+      {% for n in notes %}
+      <article class="note-item reveal" style="--d:{{ loop.index0 * 60 }}ms;">
+        <time>{{ n.date }}</time>
+        <div>
+          <h2><a href="{{ url_for('note', slug=n.slug) }}">{{ n.title }}</a></h2>
+          <p>{{ n.summary }}</p>
+          <div class="chips">{% for t in n.tags %}<span class="chip">{{ t }}</span>{% endfor %}</div>
+        </div>
+        <a href="{{ url_for('note', slug=n.slug) }}" class="arrow-badge" aria-label="Read {{ n.title }}">{{ icon("arrow-right", 15) }}</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "_note.html" %}
+{% block article %}
+
+<p>
+  Renting a GPU by the minute and starting a LoRA run takes a few minutes. Knowing whether the model that comes
+  out is actually better takes much longer. Most of my time on a fine-tune goes into the steps either side of
+  the training run, and these are the checks I do not skip.
+</p>
+
+<h3>Before training: the data</h3>
+<ul>
+  <li><strong>Duplicates.</strong> I remove exact and near-duplicate examples. A dataset with the same answer
+    repeated fifty times teaches the model to repeat it.</li>
+  <li><strong>Leakage.</strong> The evaluation set is split off first and checked against the training set. If
+    an eval prompt also appears in training, the scores mean nothing.</li>
+  <li><strong>Format.</strong> Every example is rendered through the base model's own chat template and a few
+    are read in full. A wrong template is one of the most common reasons a fine-tune comes out worse than the
+    model it started from.</li>
+  <li><strong>Length.</strong> I look at the token length of each example against the context length I plan to
+    train with, so long examples are not silently cut off.</li>
+  <li><strong>Sensitive content.</strong> Keys, personal data and anything that should not end up in a model's
+    weights are removed before upload, not after.</li>
+</ul>
+
+<h3>During training: cost and signal</h3>
+<p>
+  On rented hardware the main risks are losing work and paying for idle time. Checkpoints go to storage that
+  survives the instance, and the instance is stopped as soon as the run ends. I keep a small evaluation set
+  running at intervals during training. Falling training loss on its own says little; if evaluation loss turns
+  upwards while training loss keeps falling, the model has started memorising.
+</p>
+<p class="pull">A lower loss is not a better model. It is a model that has fitted this data more closely.</p>
+
+<h3>After training: side by side</h3>
+<p>
+  The result is judged against the base model, not on its own. I run the same held-out prompts through both
+  and read the answers next to each other, which is how AtomStudio presents them. Three things matter:
+</p>
+<ol>
+  <li>Is it better on the task it was trained for, on prompts it has not seen?</li>
+  <li>Has it got worse at general prompts outside that task?</li>
+  <li>Has its behaviour changed in ways nobody asked for, such as refusing more, refusing less or changing tone?</li>
+</ol>
+<p>
+  If the answer to the first is no, or the second and third are yes, the run goes back to the data stage.
+  That is usually where the problem started.
+</p>
+
+{% endblock %}
