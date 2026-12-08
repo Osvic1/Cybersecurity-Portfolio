@@ -1,10 +1,10 @@
 @echo off
 echo ============================================
-echo  Starting Cybersecurity Portfolio...
+echo  Starting portfolio...
 echo ============================================
 echo.
 
-cd /d "%~dp0cybersec_portfolio"
+cd /d "%~dp0"
 
 call .venv\Scripts\activate.bat
 

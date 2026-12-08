@@ -2,12 +2,11 @@
 {% from "_icons.html" import icon %}
 {% block content %}
 
-<section class="hero" style="padding-bottom:48px;">
-  <div class="bg-glow" aria-hidden="true"></div>
+<section class="page-head">
   <div class="container">
-    <div class="eyebrow reveal" style="margin-bottom:24px;">Experience</div>
-    <h1 class="h1 reveal" style="--d:80ms; max-width:15ch;">From engine rooms to <em>API security</em> and AI.</h1>
-    <p class="lead reveal" style="--d:160ms; margin-top:24px;">
+    <div class="dateline reveal"><span>Experience</span><span>{{ items|length }} positions</span><span>2019 to {{ current_year }}</span></div>
+    <h1 class="h1 reveal" style="--d:80ms; max-width:15ch;">From engine rooms to API security and AI.</h1>
+    <p class="lead reveal" style="--d:160ms;">
       A marine engineering degree, then a move into software, security and machine learning.
     </p>
   </div>

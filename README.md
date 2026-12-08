@@ -13,9 +13,10 @@ Built with Flask and hardened against the OWASP Top 10 and the OWASP Secure Head
 
 ## Features
 
-- Editorial dark design with a light theme toggle, responsive from 320 px phones to wide desktops
+- Strictly monochrome print design (paper and ink themes), responsive from 320 px phones to wide desktops
 - Case studies for engineering, AI and security work, with anonymised severity summaries for client assessments
-- First-visit intro sequence (skippable, keyboard accessible, respects reduced-motion settings)
+- Entry check on each new browser session: real in-browser checks of transport, CSP nonce and cookie flags, a SHA-256 visitor key, then press-and-hold to enter (skippable, keyboard accessible, respects reduced-motion settings)
+- Guilloché rosettes drawn on canvas, the same line-work used on banknotes and passports
 - CSRF-protected contact form with server-side validation and rate limiting
 - Optional assistant on the home page, shown only when a `GROQ_API_KEY` is configured
 - No third-party scripts: icons are inline SVG and all JavaScript is served from the site itself
@@ -29,16 +30,16 @@ requirements.txt        Runtime dependencies
 requirements-dev.txt    Test and audit tools
 tests/                  Security and route tests (pytest)
 static/
-  css/site.css          Design system (dark and light themes)
-  js/main.js            Theme, navigation, reveal and carousel behaviour
-  js/intro.js           First-visit intro sequence
+  css/site.css          Design system (paper and ink themes)
+  js/main.js            Theme, navigation, guilloché, reveal and carousel behaviour
+  js/gate.js            Entry check
   images/projects/      Project screenshots (demo data only)
   resume/resume.pdf     CV
 templates/
   base.html             Layout, navigation, footer
   _icons.html           Inline SVG icon set
   _work.html            Shared project card macros
-  _intro.html           Intro sequence markup
+  _gate.html            Entry check markup
   index.html, projects.html, experience.html, about.html,
   education.html, contact.html, 404.html
 ```

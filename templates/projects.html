@@ -7,12 +7,11 @@
 {% set security = projects|selectattr("group", "equalto", "security")|list %}
 {% set labs     = projects|selectattr("group", "equalto", "lab")|list %}
 
-<section class="hero" style="padding-bottom:48px;">
-  <div class="bg-glow" aria-hidden="true"></div>
+<section class="page-head">
   <div class="container">
-    <div class="eyebrow reveal" style="margin-bottom:24px;">Work · {{ projects|length }} projects</div>
-    <h1 class="h1 reveal" style="--d:80ms; max-width:14ch;">Products I've built, systems I've <em>tested</em>.</h1>
-    <p class="lead reveal" style="--d:160ms; margin-top:24px;">
+    <div class="dateline reveal"><span>Work</span><span>{{ projects|length }} entries</span><span>Confidential details withheld</span></div>
+    <h1 class="h1 reveal" style="--d:80ms; max-width:14ch;">Products I've built, systems I've tested.</h1>
+    <p class="lead reveal" style="--d:160ms;">
       Production platforms, authorised security assessments and earlier lab work. Client names and technical
       details of every assessment stay confidential. What you see here is scope, method and outcome.
     </p>
@@ -21,7 +20,7 @@
 
 <section style="padding-bottom:40px;">
   <div class="container">
-    <div class="filters" role="group" aria-label="Filter projects">
+    <div class="filters glass" role="group" aria-label="Filter projects">
       <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All<span class="count">{{ projects|length }}</span></button>
       <button class="filter-btn" type="button" data-filter="build" aria-pressed="false">Engineering &amp; AI<span class="count">{{ builds|length }}</span></button>
       <button class="filter-btn" type="button" data-filter="security" aria-pressed="false">Security assessments<span class="count">{{ security|length }}</span></button>
@@ -34,7 +33,7 @@
         {{ visual(p) }}
         <div class="case-body">
           <div class="work-kicker">{{ p.category }}</div>
-          <h2 class="h3" style="font-size:clamp(24px,2.6vw,32px); letter-spacing:-0.03em;">{{ p.title }}</h2>
+          <h2 class="h3" style="font-size:clamp(28px,3vw,38px); letter-spacing:-0.02em;">{{ p.title }}</h2>
           <div class="case-role">{{ p.role }}</div>
           <p class="muted">{{ p.description }}</p>
           {% if p.scope %}
@@ -59,7 +58,7 @@
     <div class="section-head">
       <div>
         <div class="eyebrow" style="margin-bottom:18px;">Earlier &amp; lab work</div>
-        <h2 class="h2">Where it <em>started</em>.</h2>
+        <h2 class="h2">Where it started</h2>
       </div>
     </div>
     <div class="lab-grid">

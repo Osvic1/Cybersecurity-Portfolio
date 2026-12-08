@@ -1,11 +1,11 @@
 @echo off
 echo ============================================
-echo  Timothy Victor - Cybersecurity Portfolio
+echo  Timothy Victor Osas - Portfolio
 echo  Setup Script for Windows
 echo ============================================
 echo.
 
-cd /d "%~dp0cybersec_portfolio"
+cd /d "%~dp0"
 
 echo [1/4] Creating virtual environment...
 python3.13 -m venv .venv
@@ -27,7 +27,7 @@ echo [4/4] Setting up environment variables...
 if not exist .env (
     copy .env.example .env
     echo Created .env file. Please edit it with your real values.
-    echo Open: cybersec_portfolio\.env
+    echo Open: .env
 )
 
 echo.

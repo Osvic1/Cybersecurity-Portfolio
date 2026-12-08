@@ -3,7 +3,7 @@
 {% macro severity(p) -%}
 {%- set total = p.severity|sum(attribute='count') -%}
 <div class="sev-visual" role="img" aria-label="{{ total }} findings: {% for s in p.severity %}{{ s.count }} {{ s.label }}{{ ', ' if not loop.last }}{% endfor %}">
-  <span class="pill sev-badge">{{ icon("shield", 15) }} Client anonymised</span>
+  <span class="pill sev-badge glass" style="border-radius:999px;">{{ icon("lock", 13) }} Client anonymised</span>
   <div class="sev-total">{{ total }}<small>findings</small></div>
   <div class="sev-bar">
     {% for s in p.severity %}<span class="sev-{{ s.level }}" style="flex:{{ s.count }};"></span>{% endfor %}
@@ -21,7 +21,7 @@
        class="{{ 'is-active' if loop.first }}" style="opacity:{{ '1' if loop.first else '0' }};"/>
   {% endfor %}
   {% if p.images|length > 1 %}
-  <div class="slide-dots" aria-hidden="true">
+  <div class="slide-dots glass" aria-hidden="true">
     {% for img in p.images %}<span class="{{ 'is-active' if loop.first }}"></span>{% endfor %}
   </div>
   {% endif %}
@@ -29,16 +29,23 @@
 {%- endmacro %}
 
 {% macro visual(p) -%}
-{% if p.images %}{{ slides(p) }}{% elif p.severity %}{{ severity(p) }}{% endif %}
+{% if p.images %}{{ slides(p) }}{% elif p.severity %}{{ severity(p) }}{% else %}
+<div class="plate" aria-hidden="true">
+  <span class="plate-tag">Lab record</span>
+  <span class="plate-title">{{ p.tags[:3]|join(" · ") }}</span>
+  <span class="plate-foot">No screenshots published</span>
+</div>
+{% endif %}
 {%- endmacro %}
 
-{% macro work_card(p, delay=0) -%}
-<a href="{{ url_for('projects') }}#{{ p.slug }}" class="card work-card reveal" style="--d:{{ delay }}ms;">
+{% macro work_card(p, delay=0, n=0) -%}
+<a href="{{ url_for('projects') }}#{{ p.slug }}" class="card work-card reveal" style="--d:{{ delay }}ms; position:relative;">
+  {% if n %}<span class="fig glass">Fig. {{ n }}</span>{% endif %}
   {{ visual(p) }}
   <div class="work-body">
     <div class="work-meta">
       <span class="work-kicker">{{ p.category.split(' · ')[0] }}</span>
-      <span class="arrow-badge">{{ icon("arrow-up-right", 16) }}</span>
+      <span class="arrow-badge">{{ icon("arrow-up-right", 15) }}</span>
     </div>
     <h3 class="h3">{{ p.title }}</h3>
     <p class="muted" style="font-size:15px;">{{ p.summary }}</p>

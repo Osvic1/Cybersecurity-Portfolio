@@ -3,13 +3,53 @@
 (function () {
   var root = document.documentElement;
 
-  // Theme
+  // Guilloché rosettes, drawn the way security printers draw them on banknotes:
+  // bands of phase-shifted sine rings that weave into a lattice.
+  var BANDS = [
+    { R: 120, A: 34, n: 9,  M: 14 },
+    { R: 300, A: 52, n: 16, M: 22 },
+    { R: 500, A: 58, n: 24, M: 28 },
+    { R: 680, A: 34, n: 40, M: 14 }
+  ];
+
+  function drawGuilloche(c) {
+    var ctx = c.getContext('2d');
+    if (!ctx) return;
+    var w = c.width, cx = w / 2, s = w / 1600;
+    ctx.clearRect(0, 0, w, w);
+    ctx.strokeStyle = getComputedStyle(c).color;
+    ctx.lineWidth = Math.max(0.5, 0.75 * s);
+    ctx.globalAlpha = 0.5;
+    var steps = 1800, TAU = Math.PI * 2;
+    BANDS.forEach(function (b) {
+      for (var m = 0; m < b.M; m++) {
+        var phi = TAU * m / b.M;
+        ctx.beginPath();
+        for (var i = 0; i <= steps; i++) {
+          var t = TAU * i / steps;
+          var r = s * (b.R + b.A * Math.sin(b.n * t + phi) * (0.82 + 0.18 * Math.cos(3 * t)));
+          var x = cx + r * Math.cos(t), y = cx + r * Math.sin(t);
+          if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+        }
+        ctx.stroke();
+      }
+    });
+    ctx.globalAlpha = 0.8;
+    [770, 778].forEach(function (r) { ctx.beginPath(); ctx.arc(cx, cx, r * s, 0, TAU); ctx.stroke(); });
+  }
+
+  function drawAll() { document.querySelectorAll('canvas[data-guilloche]').forEach(drawGuilloche); }
+  drawAll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
+
+  // Paper / ink
   var themeBtn = document.getElementById('themeToggle');
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
+      requestAnimationFrame(drawAll);
     });
   }
 
@@ -24,7 +64,7 @@
     });
   }
 
-  // Nav border + back-to-top
+  // Nav + back-to-top
   var nav = document.getElementById('nav');
   var toTop = document.getElementById('toTop');
   function onScroll() {

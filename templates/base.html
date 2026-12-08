@@ -4,44 +4,47 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>{% if title == "Home" %}Timothy Victor · Security Engineer &amp; AI Full-Stack Engineer{% else %}{{ title }} · Timothy Victor{% endif %}</title>
+  <title>{% if title == "Home" %}Timothy Victor Osas · Security Engineer &amp; AI Full-Stack Engineer{% else %}{{ title }} · Timothy Victor Osas{% endif %}</title>
   <meta name="description" content="Timothy Victor Osas is a security engineer, LLM researcher and AI full-stack engineer in Lagos. API penetration testing to OWASP standards, and production AI platforms."/>
   <meta name="author" content="Timothy Victor Osas"/>
   <meta name="robots" content="index, follow"/>
   <meta name="csrf-token" content="{{ csrf_token() }}"/>
-  <meta name="theme-color" content="#09090b"/>
+  <meta name="theme-color" content="#f4f4f4" media="(prefers-color-scheme: light)"/>
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)"/>
   <meta property="og:type" content="website"/>
-  <meta property="og:title" content="Timothy Victor · Security Engineer &amp; AI Full-Stack Engineer"/>
+  <meta property="og:title" content="Timothy Victor Osas · Security Engineer &amp; AI Full-Stack Engineer"/>
   <meta property="og:description" content="API penetration testing to OWASP standards, and production AI platforms."/>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23c8f560'%3ETV%3C/text%3E%3C/svg%3E"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0b'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23f4f4f4' stroke-width='1.5'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='24' fill='%23f4f4f4'%3ETV%3C/text%3E%3C/svg%3E"/>
 
   <script nonce="{{ csp_nonce }}">
     (function () {
-      var t = null;
+      var d = document.documentElement, t = null, admitted = false;
       try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
-      document.documentElement.classList.add("js");
+      if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+      try { admitted = sessionStorage.getItem("tv-admitted") === "1"; } catch (e) { admitted = true; }
+      d.classList.add("js");
+      if (!admitted) d.classList.add("gate-pending");
     })();
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=20260930c"/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=20261208h"/>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
   {% set nav = [
     ("home", "Home"), ("projects", "Work"), ("experience", "Experience"),
     ("about", "About"), ("education", "Education"), ("contact", "Contact")
   ] %}
   <header class="nav" id="nav">
-    <div class="container nav-inner">
-      <a href="{{ url_for('home') }}" class="brand" aria-label="Timothy Victor, home">
+    <div class="container nav-inner glass">
+      <a href="{{ url_for('home') }}" class="brand" aria-label="Timothy Victor Osas, home">
         <span class="monogram">TV</span>
-        <span>Timothy Victor<small>Security · AI · Full-stack</small></span>
+        <span class="brand-name">Timothy Victor Osas<small>Security · AI · Engineering</small></span>
       </a>
 
       <nav aria-label="Main">
@@ -53,8 +56,8 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
-          {{ icon("moon", 17, "i-moon") }}{{ icon("sun", 17, "i-sun") }}
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch between paper and ink">
+          {{ icon("moon", 16, "i-moon") }}{{ icon("sun", 16, "i-sun") }}
         </button>
         <a href="{{ url_for('resume') }}" class="btn btn-primary btn-sm nav-cta" target="_blank" rel="noopener">Résumé</a>
         <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
@@ -81,13 +84,14 @@
 
   <footer class="footer">
     <div class="container">
+      <hr class="rule-double"/>
       <div class="footer-grid">
         <div>
           <a href="{{ url_for('home') }}" class="brand" style="margin-bottom:18px;">
-            <span class="monogram">TV</span><span>Timothy Victor Osas</span>
+            <span class="monogram">TV</span><span class="brand-name">Timothy Victor Osas</span>
           </a>
-          <p class="muted" style="max-width:360px; font-size:15px;">
-            Security engineer and AI full-stack engineer based in Lagos, Nigeria. Working with teams worldwide.
+          <p class="muted" style="max-width:380px; font-size:16px;">
+            Security engineer and AI full-stack engineer in Lagos, Nigeria. I work with teams in any time zone.
           </p>
         </div>
         <div>
@@ -103,19 +107,24 @@
             <li><a href="https://www.linkedin.com/in/victor-timothy-a61421223/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li><a href="https://github.com/Osvic1" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href="{{ url_for('resume') }}" target="_blank" rel="noopener">Résumé (PDF)</a></li>
+            <li><a href="/.well-known/security.txt">security.txt</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© {{ current_year }} Timothy Victor Osas</span>
         <span>Lagos · WAT (UTC+1)</span>
+        <button type="button" class="gate-skip" data-gate-replay style="color:inherit;">Run the entry check again</button>
       </div>
     </div>
   </footer>
 
-  <button class="icon-btn to-top" id="toTop" type="button" aria-label="Back to top">{{ icon("chevron-up", 18) }}</button>
+  <button class="icon-btn to-top glass" id="toTop" type="button" aria-label="Back to top">{{ icon("chevron-up", 18) }}</button>
 
-  <script src="{{ url_for('static', filename='js/main.js') }}?v=20260930c"></script>
+  {% include "_gate.html" %}
+
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261208h"></script>
+  <script src="{{ url_for('static', filename='js/gate.js') }}?v=20261208h"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

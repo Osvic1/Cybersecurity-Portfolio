@@ -117,7 +117,7 @@ EXPERIENCES = [
         "company": "CrowtherLabs-THCO",
         "url": "https://www.thcohq.com/",
         "role": "Security Engineer · AI Research (LLMs) · AI Full-Stack Engineer",
-        "period": "Jun 2026 — Present",
+        "period": "Jun 2026 – Present",
         "location": "Lagos, Nigeria · Hybrid · Full-time",
         "bullets": [
             "Develop and deploy an internal CRM and delivery platform (React, FastAPI, MongoDB, Azure, GitHub Actions).",
@@ -129,7 +129,7 @@ EXPERIENCES = [
     {
         "company": "Funtay Group",
         "role": "Conversion Engineer (CNG Systems)",
-        "period": "Sep 2024 — May 2026",
+        "period": "Sep 2024 – May 2026",
         "location": "On-site",
         "bullets": [
             "Configured and calibrated CNG injection ECUs with AEB2001N interface software for each vehicle conversion.",
@@ -145,8 +145,8 @@ EXPERIENCES = [
         "period": "2025",
         "location": "Hybrid",
         "bullets": [
-            "Completed an extensive cybersecurity programme covering network defence and ethical hacking.",
-            "Gained hands-on experience with industry-standard penetration testing tools.",
+            "Completed the programme's cybersecurity track: network defence and ethical hacking.",
+            "Practised with the standard penetration testing tools in lab environments.",
             "Led a team project to design a secure network architecture for a small business.",
         ],
         "skills": ["Network Security", "Ethical Hacking", "Vulnerability Analysis", "Digital Forensics"],
@@ -157,8 +157,8 @@ EXPERIENCES = [
         "period": "2024",
         "location": "Remote",
         "bullets": [
-            "Earned the Google Professional Cybersecurity Certificate, demonstrating proficiency in foundational cybersecurity concepts.",
-            "Acquired practical skills in Python, Linux, and SQL for security tasks.",
+            "Earned the Google Cybersecurity Professional Certificate.",
+            "Used Python, Linux and SQL for everyday security tasks.",
             "Studied SIEM tools to detect and analyse threats.",
         ],
         "skills": ["Python", "Linux", "SQL", "SIEM", "IDS"],
@@ -166,11 +166,11 @@ EXPERIENCES = [
     {
         "company": "ALX Africa",
         "role": "Software Engineering",
-        "period": "2022 — 2023",
+        "period": "2022 – 2023",
         "location": "Hybrid",
         "bullets": [
-            "Contributed to open-source and collaborative projects.",
-            "Specialised in backend development, server configuration, and automation scripts.",
+            "Worked on team and open-source projects as part of the programme.",
+            "Focused on back-end development, server configuration and automation scripts.",
             "Mentored junior cohorts and led knowledge-sharing sessions.",
         ],
         "skills": ["Bash", "C", "Git", "Linux", "Python", "Flask"],
@@ -181,7 +181,7 @@ EDUCATION = [
     {
         "school": "Nigeria Maritime University",
         "program": "B.Eng. Marine Engineering (First Class Honours)",
-        "period": "2019 — 2024",
+        "period": "2019 – 2024",
         "notes": [
             "Project: Ocean Thermal Energy Conversion (OTEC)",
             "Relevant Courses: Cybersecurity, Python Programming",
@@ -218,7 +218,7 @@ def set_security_headers(response):
         # Inline style attributes are used for layout tweaks; scripts stay nonce-only.
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "font-src 'self' https://fonts.gstatic.com",
-        "img-src 'self' data: https://images.unsplash.com",
+        "img-src 'self' data:",
         "connect-src 'self'",
         "media-src 'self'",
         "frame-src 'none'",
@@ -386,7 +386,7 @@ def get_projects():
             "note": "Report under NDA",
         },
         {
-            "title": "Securing the Access Grid — Cybershield Corp",
+            "title": "Securing the Access Grid: Cybershield Corp",
             "description": "Simulated a phishing attack scenario and developed a mitigation strategy with user-awareness testing and secure email gateway configurations.",
             "images": [
                 url_for("static", filename="images/sag1.png"),
@@ -397,7 +397,7 @@ def get_projects():
             "link": "https://docs.google.com/document/d/1QROBH9YugqsjiJk6TwuAu_v83KLJFgbdFxfc7rD3zr8/edit?usp=sharing",
         },
         {
-            "title": "Network Security Design — Kafitech",
+            "title": "Network Security Design: Kafitech",
             "description": "Designed and implemented a secure enterprise network using firewalls, VPNs, and IDS/IPS for threat prevention and monitoring.",
             "images": [
                 url_for("static", filename="images/kaf1.png"),
@@ -409,7 +409,7 @@ def get_projects():
         },
         {
             "title": "Website Monitoring Tool (Python)",
-            "description": "A Python-based monitoring tool that tracks website uptime/downtime and sends alerts when issues occur — with forensic-grade logging.",
+            "description": "A Python-based monitoring tool that tracks website uptime and downtime, sends alerts when something breaks, and keeps detailed logs for later investigation.",
             "images": [
                 url_for("static", filename="images/wsmd1.png"),
                 url_for("static", filename="images/wsmd2.png"),
@@ -442,45 +442,29 @@ def get_projects():
         },
         {
             "title": "Phishing Email Analyzer",
-            "description": "A Python tool that parses and analyses suspicious emails — extracting headers, URLs, and attachments to identify phishing indicators. Generates a structured threat report.",
-            "images": [
-                "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=800&q=80",
-                "https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=800&q=80",
-                "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&q=80",
-            ],
+            "description": "A Python tool that parses suspicious emails, pulls out headers, URLs and attachments, flags phishing indicators and writes a structured threat report.",
+            "images": [],
             "tags": ["Phishing", "Python", "Email Security", "Threat Analysis"],
             "link": None,
         },
         {
             "title": "Password Strength Auditor (Python)",
-            "description": "A Python-based auditing tool that evaluates password strength using entropy scoring, dictionary attack simulation, and breach database checks. Outputs a detailed security report.",
-            "images": [
-                "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80",
-                "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&q=80",
-                "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80",
-            ],
+            "description": "A Python tool that scores password strength by entropy, simulates a dictionary attack and checks against known breach lists, then writes a report.",
+            "images": [],
             "tags": ["Python", "Password Security", "Auditing", "Automation"],
             "link": None,
         },
         {
             "title": "SOC Alert Triage Simulation",
-            "description": "Simulated a Security Operations Centre triage workflow — classifying alerts by severity, correlating events across logs, and producing incident tickets following NIST guidelines.",
-            "images": [
-                "https://images.unsplash.com/photo-1551808525-51a94da548ce?w=800&q=80",
-                "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&q=80",
-                "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
-            ],
+            "description": "Simulated a Security Operations Centre triage workflow: classifying alerts by severity, correlating events across logs, and raising incident tickets in line with NIST guidance.",
+            "images": [],
             "tags": ["SOC", "Incident Response", "SIEM", "NIST"],
             "link": None,
         },
         {
             "title": "Linux Hardening Checklist",
-            "description": "Developed and applied a comprehensive Linux hardening checklist — disabling unnecessary services, configuring SSH key-only auth, setting up UFW firewall rules, and auditing with Lynis.",
-            "images": [
-                "https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=800&q=80",
-                "https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?w=800&q=80",
-                "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&q=80",
-            ],
+            "description": "Wrote and applied a Linux hardening checklist: unused services disabled, SSH limited to key-only login, UFW firewall rules set, and the result audited with Lynis.",
+            "images": [],
             "tags": ["Linux", "Hardening", "SSH", "UFW", "Lynis"],
             "link": None,
         },

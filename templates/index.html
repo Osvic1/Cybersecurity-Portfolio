@@ -4,32 +4,38 @@
 {% block content %}
 
 <section class="hero">
-  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="rosette" aria-hidden="true"><canvas data-guilloche width="1200" height="1200"></canvas></div>
   <div class="container">
-    <span class="pill reveal"><span class="dot"></span> Open to new roles and security engagements</span>
+    <div class="dateline reveal">
+      <span>Lagos, Nigeria</span>
+      <span>Record of work, 2019 to {{ current_year }}</span>
+      <span class="status"><span class="dot"></span> Open to roles</span>
+    </div>
 
-    <h1 class="display reveal" style="--d:80ms;">Secure systems, <em>smarter</em> software.</h1>
+    <div class="hero-masthead">
+      <h1 class="masthead reveal" style="--d:60ms;">Timothy Victor Osas</h1>
+      <p class="sub reveal" style="--d:120ms;">Security engineer, LLM researcher and full-stack engineer.</p>
+    </div>
 
     <div class="hero-foot">
-      <div class="reveal" style="--d:160ms;">
+      <div class="reveal" style="--d:180ms;">
         <p class="lead">
-          I'm Timothy Victor, a security engineer, LLM researcher and full-stack engineer in Lagos.
-          I lead penetration tests to OWASP standards and build AI platforms that run in production.
+          I lead API penetration tests to OWASP standards and build AI platforms that run in production.
+          Before I trust a system to run, I want to know how it fails.
         </p>
         <div class="hero-actions">
-          <a href="{{ url_for('projects') }}" class="btn btn-primary">See my work {{ icon("arrow-right", 17) }}</a>
-          <a href="{{ url_for('resume') }}" class="btn btn-ghost" target="_blank" rel="noopener">{{ icon("download", 17) }} Résumé</a>
+          <a href="{{ url_for('projects') }}" class="btn btn-primary">See the work {{ icon("arrow-right", 16) }}</a>
+          <a href="{{ url_for('resume') }}" class="btn btn-ghost" target="_blank" rel="noopener">{{ icon("download", 16) }} Résumé</a>
         </div>
-        <button class="intro-replay" type="button" data-intro-replay>
-          <span class="play"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
-          Watch the intro · 30 seconds
-        </button>
       </div>
-      <ul class="roles reveal" style="--d:240ms;" aria-label="Disciplines">
-        <li><span class="mono">01</span> Security Engineer</li>
-        <li><span class="mono">02</span> AI Research (LLMs)</li>
-        <li><span class="mono">03</span> AI Full-Stack Engineer</li>
-      </ul>
+      <div class="dossier glass reveal" style="--d:240ms;">
+        <div class="label-mono">Disciplines</div>
+        <ul class="roles" aria-label="Disciplines">
+          <li><span class="mono">I.</span> Security engineering</li>
+          <li><span class="mono">II.</span> AI research, language models</li>
+          <li><span class="mono">III.</span> AI full-stack engineering</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -49,26 +55,26 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <div class="eyebrow"><span class="num">01</span> What I do</div>
-        <h2 class="h2 reveal">Three disciplines, <em>one</em> engineer.</h2>
+        <div class="eyebrow"><span class="num">§ 01</span> What I do</div>
+        <h2 class="h2 reveal">Practice</h2>
       </div>
     </div>
 
     <div class="disciplines">
-      <article class="card discipline reveal">
-        <div class="icon-wrap">{{ icon("shield", 22) }}</div>
+      <article class="discipline reveal">
+        <span class="roman">i.</span>
         <h3 class="h3">Security engineering</h3>
         <p>I test APIs the way an attacker would: authorisation, tenant isolation, business logic and input handling. Every finding comes with a CVSS score, a root cause and a fix plan engineers can act on.</p>
         <div class="chips"><span class="chip">OWASP API Top 10</span><span class="chip">PTES</span><span class="chip">CVSS v3.1</span><span class="chip">Postman</span><span class="chip">Burp Suite</span></div>
       </article>
-      <article class="card discipline reveal" style="--d:80ms;">
-        <div class="icon-wrap">{{ icon("flask", 22) }}</div>
+      <article class="discipline reveal" style="--d:80ms;">
+        <span class="roman">ii.</span>
         <h3 class="h3">AI research (LLMs)</h3>
         <p>I fine-tune and evaluate open-weight language models: preparing and checking datasets, LoRA and QLoRA training on rented GPUs, and judging the result against the base model side by side.</p>
         <div class="chips"><span class="chip">Unsloth</span><span class="chip">LoRA / QLoRA</span><span class="chip">Hugging Face</span><span class="chip">Evaluation</span><span class="chip">Vast.ai</span></div>
       </article>
-      <article class="card discipline reveal" style="--d:160ms;">
-        <div class="icon-wrap">{{ icon("layers", 22) }}</div>
+      <article class="discipline reveal" style="--d:160ms;">
+        <span class="roman">iii.</span>
         <h3 class="h3">AI full-stack engineering</h3>
         <p>I build and run the whole product: FastAPI services, React front ends, containers and CI/CD, deployed to Azure and kept secure after launch.</p>
         <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Docker</span><span class="chip">Azure</span></div>
@@ -81,14 +87,14 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <div class="eyebrow"><span class="num">02</span> Selected work</div>
-        <h2 class="h2 reveal">Recent projects and <em>assessments</em>.</h2>
+        <div class="eyebrow"><span class="num">§ 02</span> Selected work</div>
+        <h2 class="h2 reveal">Projects and assessments</h2>
       </div>
-      <a href="{{ url_for('projects') }}" class="link-arrow">All projects {{ icon("arrow-right", 16) }}</a>
+      <a href="{{ url_for('projects') }}" class="link-arrow">All projects {{ icon("arrow-right", 14) }}</a>
     </div>
 
     <div class="work-grid">
-      {% for p in featured %}{{ work_card(p, (loop.index0 % 2) * 80) }}{% endfor %}
+      {% for p in featured %}{{ work_card(p, (loop.index0 % 2) * 80, loop.index) }}{% endfor %}
     </div>
   </div>
 </section>
@@ -98,28 +104,31 @@
   <div class="container">
     <div class="split split-wide" style="align-items:center;">
       <div>
-        <div class="eyebrow" style="margin-bottom:18px;"><span class="num">03</span> Quick questions</div>
-        <h2 class="h2 reveal">Short on time? <em>Ask</em> here.</h2>
+        <div class="eyebrow" style="margin-bottom:18px;"><span class="num">§ 03</span> Enquiries</div>
+        <h2 class="h2 reveal">Short on time? Ask here.</h2>
         <p class="lead" style="margin-top:20px;">
           Ask about my experience, projects or availability and get a short answer straight away. For anything detailed, email me.
         </p>
       </div>
 
-      <div class="card chat reveal" style="--d:80ms;">
-        <div class="chat-head"><span class="dot"></span> <strong>Assistant</strong> <span class="faint" style="margin-left:auto; font-size:13px;">Replies in seconds</span></div>
-        <div class="chat-log" id="chatLog" aria-live="polite">
-          <div class="msg bot">Hi, I can answer questions about Timothy's work, skills and availability.</div>
+      <div class="chat-wrap reveal" style="--d:80ms;">
+        <div class="rosette" aria-hidden="true"><canvas data-guilloche width="900" height="900"></canvas></div>
+        <div class="glass chat" style="position:relative;">
+          <div class="chat-head"><span class="dot"></span> Enquiry desk <span class="faint" style="margin-left:auto;">Answers from this site</span></div>
+          <div class="chat-log" id="chatLog" aria-live="polite">
+            <div class="msg bot">Ask me about Timothy's work, skills or availability.</div>
+          </div>
+          <div class="chat-suggest" id="chatSuggest">
+            <button type="button">What does Timothy work on?</button>
+            <button type="button">Tell me about AtomStudio</button>
+            <button type="button">Is he open to roles?</button>
+          </div>
+          <form class="chat-form" id="chatForm" autocomplete="off">
+            <label for="chatInput" class="sr-only">Your question</label>
+            <input id="chatInput" class="input" type="text" maxlength="300" placeholder="Type a question" required/>
+            <button class="btn btn-primary" type="submit" aria-label="Send" style="width:44px; height:44px; padding:0;">{{ icon("send", 16) }}</button>
+          </form>
         </div>
-        <div class="chat-suggest" id="chatSuggest">
-          <button type="button">What does Timothy work on?</button>
-          <button type="button">Tell me about AtomStudio</button>
-          <button type="button">Is he open to roles?</button>
-        </div>
-        <form class="chat-form" id="chatForm" autocomplete="off">
-          <label for="chatInput" class="sr-only">Your question</label>
-          <input id="chatInput" class="input" type="text" maxlength="300" placeholder="Type a question" required/>
-          <button class="btn btn-primary" type="submit" aria-label="Send" style="width:46px; height:46px; padding:0;">{{ icon("send", 17) }}</button>
-        </form>
       </div>
     </div>
   </div>
@@ -129,23 +138,20 @@
 <section class="section" style="padding-top:0;">
   <div class="container">
     <div class="card cta reveal">
-      <div class="bg-glow" aria-hidden="true"></div>
-      <div class="eyebrow" style="margin-bottom:18px;">Let's work together</div>
-      <h2 class="h1" style="max-width:16ch;">An API that needs testing, or an AI product to <em>build</em>?</h2>
+      <div class="rosette" aria-hidden="true"><canvas data-guilloche width="1000" height="1000"></canvas></div>
+      <div class="eyebrow" style="margin-bottom:18px; position:relative;">Work together</div>
+      <h2 class="h1" style="max-width:16ch;">An API that needs testing, or an AI product to build?</h2>
       <div class="cta-actions">
-        <a href="{{ url_for('contact') }}" class="btn btn-accent">Start a conversation {{ icon("arrow-right", 17) }}</a>
-        <a href="{{ socials.email }}" class="btn btn-ghost">{{ icon("mail", 17) }} Timothyv952@gmail.com</a>
+        <a href="{{ url_for('contact') }}" class="btn btn-accent">Start a conversation {{ icon("arrow-right", 16) }}</a>
+        <a href="{{ socials.email }}" class="btn btn-ghost">{{ icon("mail", 16) }} Timothyv952@gmail.com</a>
       </div>
     </div>
   </div>
 </section>
 
-{% include "_intro.html" %}
-
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/intro.js') }}?v=20260930c"></script>
 {% if chat_enabled %}
 <script nonce="{{ csp_nonce }}">
 (function () {
@@ -166,7 +172,7 @@
   async function ask(q) {
     add(q, 'user');
     if (suggest) { suggest.remove(); suggest = null; }
-    var pending = add('Typing…', 'bot typing');
+    var pending = add('Writing…', 'bot typing');
     try {
       var res = await fetch('/api/chat', {
         method: 'POST',

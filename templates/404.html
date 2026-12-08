@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
 {% block content %}
-<section class="hero">
-  <div class="bg-glow" aria-hidden="true"></div>
+<section class="page-head">
   <div class="container">
+    <div class="dateline"><span>Error</span><span>No record found</span><span>{{ current_year }}</span></div>
     <div class="error-code">{{ title.split('–')[0] | trim }}</div>
     <h1 class="h2" style="margin-top:16px;">{{ title.split('–')[1] | trim if '–' in title else title }}</h1>
-    <p class="lead" style="margin-top:16px;">This page doesn't exist or isn't available. Let's get you back on track.</p>
+    <p class="lead" style="margin-top:16px;">There is no page at this address, or it is not available.</p>
     <div class="hero-actions">
       <a href="{{ url_for('home') }}" class="btn btn-primary">Back to home {{ icon("arrow-right", 17) }}</a>
       <a href="{{ url_for('projects') }}" class="btn btn-ghost">See my work</a>

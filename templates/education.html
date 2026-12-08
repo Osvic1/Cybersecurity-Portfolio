@@ -2,11 +2,10 @@
 {% from "_icons.html" import icon %}
 {% block content %}
 
-<section class="hero" style="padding-bottom:48px;">
-  <div class="bg-glow" aria-hidden="true"></div>
+<section class="page-head">
   <div class="container">
-    <div class="eyebrow reveal" style="margin-bottom:24px;">Education</div>
-    <h1 class="h1 reveal" style="--d:80ms; max-width:14ch;">Engineering degree, <em>security</em> training.</h1>
+    <div class="dateline reveal"><span>Education</span><span>Degree and certifications</span><span>2019 to {{ current_year }}</span></div>
+    <h1 class="h1 reveal" style="--d:80ms; max-width:14ch;">Engineering degree, security training.</h1>
   </div>
 </section>
 
@@ -20,39 +19,39 @@
         <p class="muted" style="margin-top:6px;">{{ item.program }}</p>
         <ul>{% for n in item.notes %}<li>{{ n }}</li>{% endfor %}</ul>
       </div>
-      <div class="honours">First<br>Class</div>
+      <div class="honours" aria-label="First Class Honours">First<br>Class</div>
     </article>
     {% endfor %}
 
     <div class="section-head" style="margin-top:clamp(64px,8vw,112px);">
       <div>
         <div class="eyebrow" style="margin-bottom:18px;">Certifications</div>
-        <h2 class="h2">Professional <em>training</em>.</h2>
+        <h2 class="h2">Professional training</h2>
       </div>
     </div>
 
     <div class="cert-grid">
-      <div class="card cert reveal">
+      <div class="cert reveal">
         <div class="icon-wrap">{{ icon("code", 20) }}</div>
         <div><h3 class="h3" style="font-size:18px;">Google IT Automation with Python</h3><p class="faint mono" style="font-size:13px; margin-top:4px;">Google · Coursera · 2026</p></div>
       </div>
-      <div class="card cert reveal" style="--d:60ms;">
+      <div class="cert reveal" style="--d:60ms;">
         <div class="icon-wrap">{{ icon("terminal", 20) }}</div>
         <div><h3 class="h3" style="font-size:18px;">Jr Penetration Tester</h3><p class="faint mono" style="font-size:13px; margin-top:4px;">TryHackMe · 2025</p></div>
       </div>
-      <div class="card cert reveal">
+      <div class="cert reveal">
         <div class="icon-wrap">{{ icon("award", 20) }}</div>
         <div><h3 class="h3" style="font-size:18px;">Google Cybersecurity Professional Certificate</h3><p class="faint mono" style="font-size:13px; margin-top:4px;">Google · Coursera · 2024</p></div>
       </div>
-      <div class="card cert reveal" style="--d:60ms;">
+      <div class="cert reveal" style="--d:60ms;">
         <div class="icon-wrap">{{ icon("search", 20) }}</div>
         <div><h3 class="h3" style="font-size:18px;">Cybersecurity &amp; Digital Forensics</h3><p class="faint mono" style="font-size:13px; margin-top:4px;">Cyber Secured India · 2023–2024</p></div>
       </div>
-      <div class="card cert reveal" style="--d:120ms;">
+      <div class="cert reveal" style="--d:120ms;">
         <div class="icon-wrap">{{ icon("shield", 20) }}</div>
         <div><h3 class="h3" style="font-size:18px;">3MTT Nigeria Cybersecurity Programme</h3><p class="faint mono" style="font-size:13px; margin-top:4px;">3MTT Nigeria · Darey.io · 2025</p></div>
       </div>
-      <div class="card cert reveal" style="--d:180ms;">
+      <div class="cert reveal" style="--d:180ms;">
         <div class="icon-wrap">{{ icon("cap", 20) }}</div>
         <div><h3 class="h3" style="font-size:18px;">TECH4DEV Cybersecurity Course</h3><p class="faint mono" style="font-size:13px; margin-top:4px;">TECH4DEV · 2024</p></div>
       </div>

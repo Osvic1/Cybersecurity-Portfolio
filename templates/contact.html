@@ -2,12 +2,11 @@
 {% from "_icons.html" import icon %}
 {% block content %}
 
-<section class="hero" style="padding-bottom:48px;">
-  <div class="bg-glow" aria-hidden="true"></div>
+<section class="page-head">
   <div class="container">
-    <div class="eyebrow reveal" style="margin-bottom:24px;">Contact</div>
-    <h1 class="h1 reveal" style="--d:80ms; max-width:13ch;">Let's talk about your <em>next</em> project.</h1>
-    <p class="lead reveal" style="--d:160ms; margin-top:24px;">
+    <div class="dateline reveal"><span>Contact</span><span>Reply within one working day</span><span class="status"><span class="dot"></span> Available now</span></div>
+    <h1 class="h1 reveal" style="--d:80ms; max-width:13ch;">Let's talk about your next project.</h1>
+    <p class="lead reveal" style="--d:160ms;">
       Full-time roles, security assessments or AI engineering work. I usually reply within one working day.
     </p>
   </div>
@@ -22,12 +21,13 @@
         <li><a href="{{ socials.github }}" target="_blank" rel="noopener noreferrer"><span><span class="label">GitHub</span>github.com/Osvic1</span>{{ icon("arrow-up-right", 20) }}</a></li>
         <li><a href="https://wa.me/2349032689926" target="_blank" rel="noopener noreferrer"><span><span class="label">WhatsApp</span>Message me</span>{{ icon("arrow-up-right", 20) }}</a></li>
       </ul>
-      <p class="faint" style="font-size:14px; margin-top:24px; display:flex; align-items:center; gap:10px;">
-        <span class="dot"></span> Available now · Lagos, WAT (UTC+1)
+      <p class="faint mono" style="font-size:12px; letter-spacing:.06em; margin-top:24px;">
+        Lagos, Nigeria · WAT (UTC+1) · <a href="/.well-known/security.txt" style="text-decoration:underline; text-underline-offset:3px;">security.txt</a>
       </p>
     </div>
 
     <div class="card reveal" style="--d:80ms; padding:clamp(24px,4vw,40px);">
+      <div class="label-mono" style="margin-bottom:22px;">Correspondence form</div>
       <form method="POST" action="{{ url_for('contact') }}" id="contactForm">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
 
@@ -59,7 +59,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary" style="width:100%;">Send message {{ icon("send", 16) }}</button>
-        <p class="faint" style="font-size:13px; margin-top:14px; display:flex; align-items:center; justify-content:center; gap:8px;">
+        <p class="faint mono" style="font-size:11.5px; margin-top:14px; display:flex; align-items:center; justify-content:center; gap:8px;">
           {{ icon("lock", 14) }} Protected against CSRF. Your details are only used to reply.
         </p>
       </form>
