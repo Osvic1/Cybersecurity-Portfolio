@@ -262,21 +262,19 @@ a.card:hover { border-color: var(--rule-strong); box-shadow: 6px 6px 0 -1px var(
 .hero-masthead { position: relative; z-index: 1; }
 .hero-masthead .masthead { max-width: 11ch; }
 .hero-masthead .sub { margin-top: 18px; font-family: var(--font-serif); font-style: italic; font-size: clamp(20px, 2.2vw, 28px); color: var(--ink-2); }
-.rosette { color: var(--ink); position: absolute; right: -6%; top: 50%; width: min(56vw, 640px); aspect-ratio: 1; transform: translateY(-46%); pointer-events: none; z-index: 0; opacity: .75; }
-.rosette canvas { width: 100%; height: 100%; }
-
-/* Name watermark, used where no rosette is drawn. It scrolls with its section. */
-.page-head, .wm { position: relative; isolation: isolate; overflow-x: clip; }
-.page-head::before, .wm::before {
-  content: "Timothy Victor"; position: absolute; z-index: -1; pointer-events: none; white-space: nowrap;
-  right: -0.06em; top: 50%; transform: translateY(-50%);
+/* Fixed backdrop: stays put while the page scrolls over it */
+.backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.backdrop .rosette { color: var(--ink); position: absolute; right: -10%; top: 50%; width: min(62vw, 760px); aspect-ratio: 1; transform: translateY(-46%); opacity: .32; }
+.backdrop .rosette canvas { width: 100%; height: 100%; display: block; }
+.name-mark {
+  position: absolute; right: -0.05em; bottom: 4vh; white-space: nowrap;
   font-family: var(--font-display); font-size: clamp(110px, 19vw, 300px); line-height: .8; letter-spacing: -0.04em;
   color: transparent; -webkit-text-stroke: 1px var(--ink); opacity: .1;
 }
-.wm-left::before { right: auto; left: -0.06em; }
-.footer.wm { overflow: clip; }
-.footer.wm::before { top: auto; bottom: -0.12em; transform: none; font-size: clamp(90px, 15vw, 230px); }
-@media (max-width: 720px) { .page-head::before, .wm::before { font-size: 34vw; top: 58%; opacity: .08; } }
+@media (max-width: 720px) {
+  .backdrop .rosette { right: -45%; width: 110vw; opacity: .35; }
+  .name-mark { font-size: 30vw; right: auto; left: -0.04em; bottom: 8vh; white-space: normal; line-height: .85; opacity: .08; }
+}
 @keyframes turn { to { transform: rotate(360deg); } }
 .hero-foot { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: end; margin-top: clamp(36px, 5vw, 56px); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
@@ -285,7 +283,7 @@ a.card:hover { border-color: var(--rule-strong); box-shadow: 6px 6px 0 -1px var(
 .roles { display: grid; }
 .roles li { list-style: none; display: flex; align-items: baseline; gap: 16px; padding: 13px 0; border-top: 1px solid var(--rule); font-family: var(--font-serif); font-size: 19px; }
 .roles .mono { min-width: 30px; font-size: 11px; color: var(--ink-3); letter-spacing: .1em; }
-@media (max-width: 860px) { .hero-foot { grid-template-columns: 1fr; } .rosette { right: -30%; top: 30%; width: 90vw; opacity: .5; } }
+@media (max-width: 860px) { .hero-foot { grid-template-columns: 1fr; } }
 
 /* Ledger of figures */
 .metrics { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
@@ -496,7 +494,6 @@ select.input option { background: var(--sheet); color: var(--ink); }
 .chat-form .input { min-height: 44px; border: 1px solid var(--rule); border-radius: 999px; padding: 0 18px; background: var(--sheet); font-size: 16px; }
 .chat-form .btn { border-radius: 50%; }
 .chat-wrap { position: relative; }
-.chat-wrap .rosette { color: var(--ink); position: absolute; inset: -12% -12% auto auto; width: 70%; transform: none; opacity: .6; }
 
 /* Closing */
 .cta { position: relative; overflow: hidden; padding: clamp(40px, 7vw, 88px); background: var(--ink); color: var(--paper); border-color: var(--ink); }
@@ -505,7 +502,6 @@ select.input option { background: var(--sheet); color: var(--ink); }
 .cta .btn-accent:hover { background: transparent; color: var(--paper); }
 .cta .btn-ghost { color: var(--paper); border-color: color-mix(in srgb, var(--paper) 40%, transparent); }
 .cta .btn-ghost:hover { background: var(--paper); color: var(--ink); }
-.cta .rosette { right: -18%; top: 50%; width: 620px; opacity: .3; color: var(--paper); }
 .cta-actions { position: relative; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .cta h2 { position: relative; }
 

@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
 {% from "_work.html" import work_card %}
+{% block backdrop %}<div class="rosette" aria-hidden="true"><canvas data-guilloche width="1400" height="1400"></canvas></div>{% endblock %}
+
 {% block content %}
 
 <section class="hero">
-  <div class="rosette" aria-hidden="true"><canvas data-guilloche width="1200" height="1200"></canvas></div>
   <div class="container">
     <div class="dateline reveal">
       <span>Lagos, Nigeria</span>
@@ -51,7 +52,7 @@
   </div>
 </section>
 
-<section class="section wm">
+<section class="section">
   <div class="container">
     <div class="section-head">
       <div>
@@ -83,7 +84,7 @@
   </div>
 </section>
 
-<section class="section wm wm-left" style="padding-top:0;">
+<section class="section" style="padding-top:0;">
   <div class="container">
     <div class="section-head">
       <div>
@@ -112,7 +113,6 @@
       </div>
 
       <div class="chat-wrap reveal" style="--d:80ms;">
-        <div class="rosette" aria-hidden="true"><canvas data-guilloche width="900" height="900"></canvas></div>
         <div class="glass chat" style="position:relative;">
           <div class="chat-head"><span class="dot"></span> Enquiry desk <span class="faint" style="margin-left:auto;">Answers from this site</span></div>
           <div class="chat-log" id="chatLog" aria-live="polite">
@@ -138,7 +138,6 @@
 <section class="section" style="padding-top:0;">
   <div class="container">
     <div class="card cta reveal">
-      <div class="rosette" aria-hidden="true"><canvas data-guilloche width="1000" height="1000"></canvas></div>
       <div class="eyebrow" style="margin-bottom:18px; position:relative;">Work together</div>
       <h2 class="h1" style="max-width:16ch;">An API that needs testing, or an AI product to build?</h2>
       <div class="cta-actions">

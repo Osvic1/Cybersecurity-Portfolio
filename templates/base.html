@@ -30,11 +30,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=20261208j"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=20261208l"/>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="grain" aria-hidden="true"></div>
+  <div class="backdrop" aria-hidden="true">{% block backdrop %}<div class="name-mark">Timothy Victor</div>{% endblock %}</div>
 
   {% set nav = [
     ("home", "Home"), ("projects", "Work"), ("experience", "Experience"),
@@ -82,7 +83,7 @@
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="footer wm wm-left">
+  <footer class="footer">
     <div class="container">
       <hr class="rule-double"/>
       <div class="footer-grid">
@@ -123,8 +124,8 @@
 
   {% include "_gate.html" %}
 
-  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261208j"></script>
-  <script src="{{ url_for('static', filename='js/gate.js') }}?v=20261208j"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261208l"></script>
+  <script src="{{ url_for('static', filename='js/gate.js') }}?v=20261208l"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>
